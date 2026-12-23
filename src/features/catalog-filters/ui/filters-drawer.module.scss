@@ -1,0 +1,82 @@
+@use '../../../styles/mixins' as m;
+
+.drawer {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+}
+
+.drawer__overlay {
+	position: absolute;
+	inset: 0;
+	background-color: rgb(31 45 38 / 55%);
+	border: 0;
+	cursor: pointer;
+}
+
+.drawer__panel {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	max-height: 90vh;
+	padding: 20px 16px 24px;
+	overflow-y: auto;
+	background-color: var(--background-white-color);
+	border-radius: 24px 24px 0 0;
+
+	@include m.tablet {
+		right: auto;
+		left: 50%;
+		width: 480px;
+		transform: translateX(-50%);
+	}
+}
+
+.drawer__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.drawer__title {
+	@include m.h2;
+}
+
+.drawer__close {
+	display: inline-flex;
+	padding: 4px;
+	color: var(--text-primary-color);
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+}
+
+.drawer__body {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.drawer__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.drawer__label {
+	@include m.label;
+}
+
+.drawer__select {
+	display: flex;
+}
+
+.drawer__footer {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}

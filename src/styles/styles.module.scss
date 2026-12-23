@@ -1,0 +1,72 @@
+@import url('../shared/assets/vendor/normalize.css');
+
+:global(:root) {
+	/* Base */
+	--background-color: #faf5ec;
+	--background-white-color: #ffffff;
+	--background-dark-color: #1f2d26;
+	--background-secondary-color: #f3ecdf;
+
+	/* Text */
+	--text-primary-color: #2a211b;
+	--text-secondary-color: #6b5e55;
+	--text-muted-color: #6b5e55;
+	--text-light-color: #f3ecdf;
+	--text-white-color: #ffffff;
+
+	/* Accent */
+	--accent-color: #1f5a45;
+	--accent-dark-color: #174a38;
+	--accent-light-color: #e4eee8;
+
+	/* Borders */
+	--border-color: #e3d9c8;
+	--border-light-color: #efe7d8;
+
+	/* States */
+	--success-color: #2f7d4b;
+	--error-color: #b42318;
+	--warning-color: #b7791f;
+	--success-background-color: #e7efe4;
+	--error-background-color: #f8e6e5;
+	--warning-background-color: #f6ead8;
+
+	/* Layout */
+	--container-width: 1200px;
+	--container-padding: 16px;
+	--border-radius: 12px;
+	--border-radius-large: 16px;
+	--breakpoint-tablet: 768px;
+	--breakpoint-desktop: 1280px;
+
+	/* Typography */
+	color: var(--text-primary-color);
+	font-weight: 400;
+	font-size: 16px;
+	font-family: 'Lora', serif;
+	font-style: normal;
+	line-height: 1.5;
+
+	/* Rendering */
+	color-scheme: light;
+	font-synthesis: none;
+	text-rendering: optimizelegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-size-adjust: 100%;
+	background-color: var(--background-color);
+}
+
+/* Отступы контейнера меняются по ширине экрана (переменные нельзя читать в @media) */
+
+@media (width >= 768px) {
+	:global(:root) {
+		--container-padding: 24px;
+	}
+}
+
+@media (width >= 1280px) {
+	:global(:root) {
+		--container-padding: 40px;
+	}
+}

@@ -1,0 +1,89 @@
+@use '../../../styles/mixins' as m;
+
+.steps {
+	padding: 24px 0;
+
+	@include m.desktop {
+		padding: 40px 0;
+	}
+}
+
+.steps__title {
+	@include m.h2;
+}
+
+.steps__list {
+	display: grid;
+	gap: 12px;
+	margin-top: 16px;
+
+	@include m.desktop {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px;
+		margin-top: 24px;
+	}
+}
+
+.steps__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px;
+	background-color: var(--background-white-color);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-large);
+
+	@include m.desktop {
+		flex-direction: column;
+		gap: 12px;
+		padding: 24px;
+	}
+}
+
+.steps__number {
+	display: inline-flex;
+	flex-shrink: 0;
+	justify-content: center;
+	align-items: center;
+	width: 36px;
+	height: 36px;
+	color: var(--text-white-color);
+	background-color: var(--accent-color);
+	border-radius: 999px;
+
+	@include m.label;
+
+	@include m.desktop {
+		width: 40px;
+		height: 40px;
+	}
+}
+
+.steps__body {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+
+	@include m.desktop {
+		gap: 12px;
+	}
+}
+
+.steps__name {
+	@include m.label;
+
+	@include m.desktop {
+		@include m.h3;
+	}
+}
+
+.steps__text {
+	color: var(--text-secondary-color);
+
+	@include m.body-s;
+
+	@include m.desktop {
+		font-size: 16px;
+		line-height: 1.5;
+	}
+}

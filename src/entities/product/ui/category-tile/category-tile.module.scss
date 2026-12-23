@@ -1,0 +1,63 @@
+@use '../../../../styles/mixins' as m;
+
+.tile {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	padding: 12px;
+	color: var(--text-primary-color);
+	text-decoration: none;
+	background-color: var(--background-white-color);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-large);
+	transition: border-color 0.2s ease, background-color 0.2s ease;
+
+	&:hover {
+		border-color: var(--accent-color);
+	}
+
+	@include m.desktop {
+		gap: 10px;
+		padding: 16px;
+	}
+}
+
+.tile_active {
+	background-color: var(--accent-light-color);
+	border-color: var(--accent-color);
+}
+
+.tile__icon {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 48px;
+	height: 48px;
+	background-color: var(--background-secondary-color);
+	border-radius: 999px;
+}
+
+.tile__art {
+	width: 36px;
+	height: 36px;
+}
+
+.tile__name {
+	min-height: 40px;
+	font-weight: 700;
+	font-size: 14px;
+	line-height: 1.4286;
+
+	@include m.desktop {
+		min-height: 48px;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+}
+
+.tile__note {
+	color: var(--text-muted-color);
+
+	@include m.caption;
+}

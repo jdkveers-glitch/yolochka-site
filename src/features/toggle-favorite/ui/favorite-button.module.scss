@@ -1,0 +1,33 @@
+@use '../../../styles/mixins' as m;
+
+.favorite {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	color: var(--text-primary-color);
+	background-color: var(--background-white-color);
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: color 0.2s ease;
+
+	&:hover {
+		color: var(--error-color);
+	}
+
+	@include m.desktop {
+		width: 36px;
+		height: 36px;
+	}
+}
+
+.favorite_active {
+	color: var(--error-color);
+
+	svg {
+		fill: currentcolor;
+	}
+}

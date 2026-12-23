@@ -1,0 +1,69 @@
+@use '../../../styles/mixins' as m;
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+
+	@include m.tablet {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	@include m.desktop {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 24px;
+	}
+}
+
+.grid__item {
+	display: flex;
+
+	& > * {
+		flex: 1;
+	}
+}
+
+.more {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 12px;
+	padding: 32px 0 8px;
+	text-align: center;
+
+	@include m.tablet {
+		align-items: center;
+	}
+}
+
+.more__text {
+	color: var(--text-muted-color);
+
+	@include m.body-s;
+}
+
+.empty {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 32px 20px;
+	background-color: var(--background-white-color);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-large);
+
+	@include m.desktop {
+		padding: 48px;
+	}
+}
+
+.empty__title {
+	@include m.h2;
+}
+
+.empty__text {
+	color: var(--text-secondary-color);
+
+	@include m.body-m;
+}

@@ -1,0 +1,49 @@
+@use '../../../styles/mixins' as m;
+
+.search {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	background-color: var(--background-white-color);
+	border: 1px solid var(--border-color);
+	border-radius: 999px;
+
+	&:focus-within {
+		border-color: var(--accent-color);
+	}
+}
+
+.search__input {
+	flex: 1;
+	min-width: 0;
+	padding: 10px 0 10px 16px;
+	color: var(--text-primary-color);
+	background: transparent;
+	border: 0;
+	outline: none;
+
+	@include m.body-s;
+
+	&::placeholder {
+		color: var(--text-muted-color);
+	}
+}
+
+.search__button {
+	display: inline-flex;
+	flex-shrink: 0;
+	justify-content: center;
+	align-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	color: var(--text-muted-color);
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+
+	&:hover {
+		color: var(--accent-color);
+	}
+}

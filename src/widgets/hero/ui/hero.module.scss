@@ -1,0 +1,124 @@
+@use '../../../styles/mixins' as m;
+
+.hero {
+	padding: 24px 0 8px;
+
+	@include m.desktop {
+		padding: 56px 0 16px;
+	}
+}
+
+.hero__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+
+	@include m.desktop {
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+		gap: 64px;
+	}
+}
+
+.hero__text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+
+	@include m.desktop {
+		gap: 24px;
+		width: 560px;
+	}
+}
+
+.hero__badge {
+	padding: 6px 12px;
+	color: var(--accent-color);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	background-color: var(--accent-light-color);
+	border-radius: 999px;
+
+	@include m.caption;
+}
+
+.hero__title {
+	@include m.h1;
+}
+
+.hero__lead {
+	color: var(--text-secondary-color);
+
+	@include m.body-l;
+}
+
+.hero__actions {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 100%;
+
+	& > * {
+		width: 100%;
+	}
+
+	@include m.tablet {
+		flex-direction: row;
+		width: auto;
+
+		& > * {
+			width: auto;
+		}
+	}
+}
+
+.hero__note {
+	color: var(--text-muted-color);
+
+	@include m.body-s;
+}
+
+.hero__art {
+	position: relative;
+	flex-shrink: 0;
+	width: 100%;
+	height: 280px;
+	overflow: hidden;
+	background-color: var(--background-secondary-color);
+	border-radius: 20px;
+
+	@include m.tablet {
+		height: 360px;
+	}
+
+	@include m.desktop {
+		width: 576px;
+		height: 460px;
+		border-radius: 24px;
+	}
+}
+
+.hero__ball {
+	position: absolute;
+	top: 6%;
+	left: 50%;
+	height: 88%;
+	transform: translateX(-50%);
+}
+
+.hero__small {
+	position: absolute;
+	bottom: 6%;
+	left: 6%;
+	height: 36%;
+}
+
+.hero__star {
+	position: absolute;
+	right: 6%;
+	bottom: 6%;
+	height: 38%;
+}

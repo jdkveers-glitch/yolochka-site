@@ -1,0 +1,50 @@
+@use '../../../styles/mixins' as m;
+
+.checkbox {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.checkbox__input {
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	cursor: pointer;
+	opacity: 0;
+}
+
+.checkbox__box {
+	display: inline-flex;
+	flex-shrink: 0;
+	justify-content: center;
+	align-items: center;
+	box-sizing: border-box;
+	width: 18px;
+	height: 18px;
+	color: transparent;
+	background-color: var(--background-white-color);
+	border: 1.5px solid var(--border-color);
+	border-radius: 4px;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.checkbox__input:checked + .checkbox__box {
+	color: var(--text-white-color);
+	background-color: var(--accent-color);
+	border-color: var(--accent-color);
+}
+
+.checkbox__input:focus-visible + .checkbox__box {
+	outline: 2px solid var(--accent-color);
+	outline-offset: 2px;
+}
+
+.checkbox__label {
+	white-space: nowrap;
+
+	@include m.body-s;
+}

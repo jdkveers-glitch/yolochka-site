@@ -1,0 +1,28 @@
+@use '../../../styles/mixins' as m;
+
+.chip {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	padding: 8px 16px;
+	color: var(--text-primary-color);
+	white-space: nowrap;
+	text-decoration: none;
+	background-color: var(--background-white-color);
+	border: 1px solid var(--border-color);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+
+	@include m.body-s;
+
+	&:hover {
+		border-color: var(--accent-color);
+	}
+}
+
+.chip_active {
+	color: var(--text-white-color);
+	background-color: var(--accent-color);
+	border-color: var(--accent-color);
+}

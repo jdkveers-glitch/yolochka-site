@@ -1,0 +1,50 @@
+@use '../../../styles/mixins' as m;
+
+.featured {
+	padding: 24px 0;
+
+	@include m.desktop {
+		padding: 40px 0;
+	}
+}
+
+/* На телефоне карточки идут полосой с прокруткой */
+
+.featured__list {
+	display: flex;
+	gap: 12px;
+	margin: 16px calc(-1 * var(--container-padding)) 0;
+	padding: 0 var(--container-padding) 8px;
+	overflow-x: auto;
+	scroll-padding: 0 var(--container-padding);
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+
+	@include m.tablet {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
+		margin: 16px 0 0;
+		padding: 0;
+		overflow: visible;
+	}
+
+	@include m.desktop {
+		gap: 24px;
+		margin-top: 24px;
+	}
+}
+
+.featured__item {
+	display: flex;
+	flex: 0 0 171px;
+	scroll-snap-align: start;
+
+	& > * {
+		flex: 1;
+	}
+
+	@include m.tablet {
+		flex: none;
+	}
+}

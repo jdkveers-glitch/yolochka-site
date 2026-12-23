@@ -1,0 +1,40 @@
+@use '../../styles/mixins' as m;
+
+.head {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 20px 0 16px;
+
+	@include m.desktop {
+		gap: 12px;
+		padding: 40px 0 24px;
+	}
+}
+
+.head__title {
+	@include m.h1;
+}
+
+.head__lead {
+	color: var(--text-secondary-color);
+
+	@include m.body-l;
+}
+
+.head__query {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+
+	@include m.body-m;
+}
+
+.toolbar {
+	margin-bottom: 16px;
+
+	@include m.desktop {
+		margin-bottom: 24px;
+	}
+}

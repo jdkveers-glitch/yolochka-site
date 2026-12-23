@@ -1,0 +1,30 @@
+@use '../../../styles/mixins' as m;
+
+.head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+
+.head__title {
+	@include m.h2;
+}
+
+.head__link {
+	flex-shrink: 0;
+	color: var(--accent-color);
+	font-weight: 500;
+	text-decoration: none;
+
+	@include m.body-s;
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	@include m.desktop {
+		font-size: 16px;
+		line-height: 1.5;
+	}
+}

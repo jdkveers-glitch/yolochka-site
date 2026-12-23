@@ -1,0 +1,254 @@
+@use '../../../styles/mixins' as m;
+
+.header {
+	position: relative;
+	background-color: var(--background-white-color);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.header__strip {
+	display: none;
+
+	@include m.desktop {
+		display: block;
+		padding: 8px 0;
+		color: var(--accent-color);
+		background-color: var(--accent-light-color);
+
+		@include m.caption;
+	}
+}
+
+.header__strip-inner {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+
+.header__phone {
+	color: inherit;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.header__main {
+	padding: 12px 0;
+
+	@include m.desktop {
+		padding: 20px 0;
+	}
+}
+
+.header__row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+
+	@include m.desktop {
+		gap: 32px;
+	}
+}
+
+.header__icon-button {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+	justify-content: center;
+	align-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	color: var(--text-primary-color);
+	background-color: var(--background-white-color);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	cursor: pointer;
+
+	&:hover {
+		color: var(--accent-color);
+		border-color: var(--accent-color);
+	}
+}
+
+.header__burger {
+	@include m.desktop {
+		display: none;
+	}
+}
+
+.header__search-toggle {
+	@include m.desktop {
+		display: none;
+	}
+}
+
+.header__nav {
+	display: none;
+
+	@include m.desktop {
+		display: flex;
+		flex: 1;
+		justify-content: center;
+		gap: 28px;
+	}
+}
+
+.header__nav-link {
+	color: var(--text-primary-color);
+	text-decoration: none;
+
+	@include m.body-m;
+
+	&:hover {
+		color: var(--accent-color);
+	}
+}
+
+.header__nav-link_active {
+	color: var(--accent-color);
+	font-weight: 700;
+}
+
+.header__search {
+	display: none;
+
+	@include m.desktop {
+		display: flex;
+		flex-shrink: 0;
+		width: 240px;
+	}
+}
+
+.header__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+
+	@include m.desktop {
+		margin-left: 0;
+	}
+}
+
+.header__cart {
+	position: relative;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	width: 40px;
+	height: 40px;
+	color: var(--text-primary-color);
+	text-decoration: none;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+
+	&:hover {
+		color: var(--accent-color);
+		border-color: var(--accent-color);
+	}
+
+	@include m.desktop {
+		width: auto;
+		height: auto;
+		border: 0;
+
+		@include m.body-m;
+	}
+}
+
+.header__cart-label {
+	display: none;
+
+	@include m.desktop {
+		display: inline;
+	}
+}
+
+.header__cart-count {
+	position: absolute;
+	top: -6px;
+	right: -6px;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	box-sizing: border-box;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	color: var(--text-white-color);
+	font-weight: 700;
+	background-color: var(--accent-color);
+	border-radius: 999px;
+
+	@include m.caption;
+
+	@include m.desktop {
+		position: static;
+		min-width: 22px;
+		height: 22px;
+	}
+}
+
+.header__search-panel {
+	padding: 0 0 12px;
+
+	@include m.desktop {
+		display: none;
+	}
+}
+
+.header__menu {
+	padding: 8px 0 20px;
+	background-color: var(--background-white-color);
+	border-top: 1px solid var(--border-color);
+
+	@include m.desktop {
+		display: none;
+	}
+}
+
+.header__menu-list {
+	display: flex;
+	flex-direction: column;
+}
+
+.header__menu-link {
+	display: block;
+	padding: 12px 0;
+	color: var(--text-primary-color);
+	text-decoration: none;
+	border-bottom: 1px solid var(--border-light-color);
+
+	@include m.body-l;
+}
+
+.header__menu-link_active {
+	color: var(--accent-color);
+	font-weight: 700;
+}
+
+.header__menu-phone {
+	display: inline-block;
+	margin-top: 16px;
+	color: var(--accent-color);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.header__chips {
+	overflow-x: auto;
+	scrollbar-width: none;
+
+	@include m.desktop {
+		display: none;
+	}
+}
+
+.header__chips-list {
+	display: flex;
+	gap: 8px;
+	width: max-content;
+	padding: 4px var(--container-padding) 12px;
+}

@@ -1,0 +1,41 @@
+@use '../../../styles/mixins' as m;
+
+.categories {
+	padding: 24px 0;
+
+	@include m.desktop {
+		padding: 40px 0;
+	}
+}
+
+.categories_desktop {
+	display: none;
+	padding-top: 0;
+
+	@include m.desktop {
+		display: block;
+	}
+}
+
+.categories__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 16px;
+
+	@include m.tablet {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	@include m.desktop {
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		margin-top: 24px;
+	}
+}
+
+.categories__all {
+	@include m.desktop {
+		display: none;
+	}
+}
